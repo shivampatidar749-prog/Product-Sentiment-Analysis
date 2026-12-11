@@ -24,6 +24,7 @@ The project uses TF-IDF for text feature extraction and Logistic Regression for 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
+| Django | Web framework |
 | Pandas | Dataset handling |
 | Scikit-learn | Machine Learning |
 | TF-IDF | Text feature extraction |
@@ -34,9 +35,24 @@ The project uses TF-IDF for text feature extraction and Logistic Regression for 
 ```text
 Product-Sentiment-Analysis/
 │
-├── dataset.csv
-├── sentiment_analysis.py
+├── manage.py
+├── product_reviews_dataset.csv
 ├── requirements.txt
+├── sentiment_analysis.py
+├── sentiment_project/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+├── analyzer/
+│   ├── forms.py
+│   ├── ml_model.py
+│   ├── tests.py
+│   ├── urls.py
+│   ├── views.py
+│   └── templates/
+│       └── analyzer/
+│           └── index.html
 ├── README.md
 └── .gitignore
 ```
@@ -84,17 +100,24 @@ cd Product-Sentiment-Analysis
 python -m pip install -r requirements.txt
 ```
 
-### Step 4: Run the project
+### Step 4: Apply migrations and start the Django server
 
 ```bash
-python sentiment_analysis.py
+python manage.py migrate
+python manage.py runserver
 ```
 
-### Step 5: Enter a product review
+### Step 5: Analyze a product review
 
-Enter a review when prompted. The program will predict whether it is Positive, Negative or Neutral.
+Open `http://127.0.0.1:8000/` in your browser, enter a product review, and click **Analyze Sentiment** to view the predicted sentiment (`POSITIVE`, `NEGATIVE`, or `NEUTRAL`) along with the model evaluation summary.
 
-Type `exit` to stop the program.
+You can also send a `POST` request to `/api/predict/` with JSON (`{"review": "The product is excellent and I love it."}`).
+
+To run tests:
+
+```bash
+python manage.py test
+```
 
 ## 8. Example
 
